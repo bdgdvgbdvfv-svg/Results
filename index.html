@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Result Sheet</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background:#f1f3f6;
+  padding:25px;
+}
+
+/* SEARCH BOX */
+
+.search-box{
+  max-width:850px;
+  margin:auto;
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+  margin-bottom:25px;
+}
+
+.search-box h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#222;
+  font-size:32px;
+}
+
+.search-area{
+  display:flex;
+  gap:10px;
+}
+
+.search-area input{
+  flex:1;
+  padding:15px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  font-size:16px;
+  outline:none;
+}
+
+.search-area button{
+  padding:15px 25px;
+  border:none;
+  background:#222;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* RESULT SHEET */
+
+.sheet{
+  width:210mm;
+  min-height:297mm;
+  background:white;
+  margin:auto;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 35px rgba(0,0,0,0.12);
+  display:none;
+}
+
+/* SIMPLE HEADER */
+
+.header{
+  text-align:center;
+  padding:35px 20px 20px;
+  border-bottom:1px solid #ddd;
+}
+
+.header h1{
+  font-size:36px;
+  color:#222;
+  margin-bottom:8px;
+}
+
+.header p{
+  color:#666;
+  font-size:17px;
+}
+
+/* TOP SECTION */
+
+.top-section{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:35px;
+}
+
+.student-info h2{
+  font-size:30px;
+  margin-bottom:15px;
+  color:#222;
+}
+
+.student-info p{
+  margin:8px 0;
+  font-size:18px;
+  color:#444;
+}
+
+.photo-box img{
+  width:160px;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+  border:1px solid #ddd;
+}
+
+/* TABLE */
+
+.result-table{
+  width:92%;
+  margin:0 auto 30px;
+  border-collapse:collapse;
+}
+
+.result-table td{
+  padding:18px;
+  border-bottom:1px solid #eee;
+  font-size:18px;
+}
+
+.result-table td:first-child{
+  width:240px;
+  font-weight:bold;
+  background:#fafafa;
+  color:#222;
+}
+
+/* NOTE */
+
+.note{
+  width:92%;
+  margin:0 auto 40px;
+  background:#fafafa;
+  padding:20px;
+  border-radius:10px;
+  color:#555;
+  font-size:16px;
+  line-height:1.8;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  body{
+    padding:10px;
+  }
+
+  .sheet{
+    width:100%;
+  }
+
+  .top-section{
+    flex-direction:column;
+    gap:20px;
+    text-align:center;
+  }
+
+  .search-area{
+    flex-direction:column;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="search-box">
+
+  <h2>Student Result Portal</h2>
+
+  <div class="search-area">
+
+    <input type="text" id="roll" placeholder="Enter Roll Number">
+
+    <button onclick="searchResult()">
+      Search Result
+    </button>
+
+  </div>
+
+</div>
+
+<div id="resultSheet" class="sheet"></div>
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycby9bApatsdYIRDXuwyUNOzIwtiJc7LN0BPnJ2rGL6zvRqCYt2AEbTpJSGdPOtfo1F21/exec";
+
+function searchResult(){
+
+  let roll = document.getElementById("roll").value;
+
+  if(!roll){
+    alert("Please enter roll number");
+    return;
+  }
+
+  fetch(API_URL,{
+    method:"POST",
+    headers:{
+      "Content-Type":"text/plain"
+    },
+    body:JSON.stringify({roll:roll})
+  })
+
+  .then(res=>res.json())
+
+  .then(data=>{
+
+    if(!data || data.error){
+
+      document.getElementById("resultSheet").style.display="block";
+
+      document.getElementById("resultSheet").innerHTML = `
+        <div style="padding:80px;text-align:center;">
+          <h1 style="color:red;">No Result Found</h1>
+        </div>
+      `;
+
+      return;
+    }
+
+    document.getElementById("resultSheet").style.display="block";
+
+    document.getElementById("resultSheet").innerHTML = `
+
+      <div class="header">
+
+        <h1>Official Result Sheet</h1>
+
+        <p>Academic Examination Result</p>
+
+      </div>
+
+      <div class="top-section">
+
+        <div class="student-info">
+
+          <h2>${data.name}</h2>
+
+          <p><b>Roll Number:</b> ${data.roll}</p>
+
+          <p><b>Registration:</b> ${data.reg}</p>
+
+        </div>
+
+        <div class="photo-box">
+
+          <img src="${data.image}">
+
+        </div>
+
+      </div>
+
+      <table class="result-table">
+
+        <tr>
+          <td>Course</td>
+          <td>${data.course}</td>
+        </tr>
+
+        <tr>
+          <td>Branch</td>
+          <td>${data.branch}</td>
+        </tr>
+
+        <tr>
+          <td>Result</td>
+          <td>${data.result}</td>
+        </tr>
+
+        <tr>
+          <td>Grade</td>
+          <td>${data.grade}</td>
+        </tr>
+
+      </table>
+
+      <div class="note">
+
+        This result sheet has been generated from the academic result system.
+        All information displayed here is officially published and verified.
+
+      </div>
+
+    `;
+
+  })
+
+  .catch(err=>{
+
+    document.getElementById("resultSheet").style.display="block";
+
+    document.getElementById("resultSheet").innerHTML = `
+      <div style="padding:80px;text-align:center;">
+        <h1 style="color:red;">Server Error</h1>
+      </div>
+    `;
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
