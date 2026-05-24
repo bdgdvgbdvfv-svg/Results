@@ -208,7 +208,7 @@ body{
 
 <script>
 
-const API_URL = "https://script.google.com/macros/s/AKfycby9bApatsdYIRDXuwyUNOzIwtiJc7LN0BPnJ2rGL6zvRqCYt2AEbTpJSGdPOtfo1F21/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbwTjsu7UJvjNdv85ZAG9M3JLSNG2Hu3MHxmQGExt0TAiNvrjbeN-7NFt4sT23jeQAgs/exec";
 
 function searchResult(){
 
@@ -256,56 +256,51 @@ function searchResult(){
 
       </div>
 
-      <div class="top-section">
+<div class="top-section">
 
-        <div class="student-info">
+  <div class="student-info">
 
-          <h2>${data.name}</h2>
+    <h2>${data.name}</h2>
 
-          <p><b>Roll Number:</b> ${data.roll}</p>
+    <p><b>Roll Number:</b> ${data.roll}</p>
 
-          <p><b>Registration:</b> ${data.reg}</p>
+    <p><b>Father Name:</b> ${data.father}</p>
 
-        </div>
+  </div>
 
-        <div class="photo-box">
+  <div class="photo-box">
 
-          <img src="${data.image}">
+    <img src="${data.image}">
 
-        </div>
+  </div>
 
-      </div>
+</div>
 
-      <table class="result-table">
+<table class="result-table">
 
-        <tr>
-          <td>Course</td>
-          <td>${data.course}</td>
-        </tr>
+  <tr>
+    <td>Course</td>
+    <td>${data.course}</td>
+  </tr>
 
-        <tr>
-          <td>Branch</td>
-          <td>${data.branch}</td>
-        </tr>
+  <tr>
+    <td>Branch</td>
+    <td>${data.branch}</td>
+  </tr>
 
-        <tr>
-          <td>Result</td>
-          <td>${data.result}</td>
-        </tr>
+  <tr>
+    <td>Grade</td>
+    <td>${data.grade}</td>
+  </tr>
 
-        <tr>
-          <td>Grade</td>
-          <td>${data.grade}</td>
-        </tr>
+</table>
 
-      </table>
+<div class="note">
 
-      <div class="note">
+  This result sheet has been generated from the academic result system.
+  All information displayed here is officially published and verified.
 
-        This result sheet has been generated from the academic result system.
-        All information displayed here is officially published and verified.
-
-      </div>
+</div>
 
     `;
 
